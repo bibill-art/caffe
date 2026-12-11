@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KRIUKIN (Contoh) — Camilan UMKM 3 Rasa untuk Siswa SMA</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --bg-alt: #fff5e6;
+      --surface: #ffffff;
+      --surface-muted: #f7f2e8;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --border: #e7decb;
+      --primary: #f97316;
+      --primary-hover: #ea580c;
+      --primary-text: #ffffff;
+      --accent: #facc15;
+      --accent-text: #1c1917;
+      --badge-bg: #ffedd5;
+      --badge-text: #9a3412;
+      --placeholder-bg: #f3ead8;
+      --placeholder-border: #cbbba0;
+      --shadow: 0 8px 24px rgba(28, 25, 23, 0.08);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --container: 1100px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #121110;
+      --bg-alt: #1b1917;
+      --surface: #1f1d1b;
+      --surface-muted: #292524;
+      --text: #fafaf9;
+      --text-muted: #a8a29e;
+      --border: #3a3532;
+      --primary: #fb923c;
+      --primary-hover: #f97316;
+      --primary-text: #121110;
+      --accent: #fde047;
+      --accent-text: #121110;
+      --badge-bg: #431407;
+      --badge-text: #fdba74;
+      --placeholder-bg: #292524;
+      --placeholder-border: #57534e;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-example {
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      border: 2px solid transparent;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: var(--primary-text);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .nav-desktop a:hover {
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .menu-toggle {
+      display: grid;
+    }
+
+    .header-cta-desktop {
+      display: none;
+    }
+
+    .nav-mobile {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px 20px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .nav-mobile.open {
+      display: flex;
+    }
+
+    .nav-mobile a {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .nav-mobile a:hover {
+      background: var(--surface-muted);
+    }
+
+    /* Countdown Bar */
+    .promo-bar {
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      font-size: 0.88rem;
+    }
+
+    .promo-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 16px;
+      text-align: center;
+    }
+
+    .countdown-boxes {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-unit {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      min-width: 48px;
+    }
+
+    .cd-unit span {
+      font-weight: 500;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(1.9rem, 4.5vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin: 14px 0 16px;
+    }
+
+    .hero-content p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 54ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .placeholder-box {
+      background: var(--placeholder-bg);
+      border: 2px dashed var(--placeholder-border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--text-muted);
+      gap: 8px;
+    }
+
+    .hero-placeholder {
+      min-height: 300px;
+      box-shadow: var(--shadow);
+    }
+
+    .placeholder-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .placeholder-title {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .placeholder-sub {
+      font-size: 0.84rem;
+      max-width: 30ch;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-alt {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 36px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      letter-spacing: -0.02em;
+      margin: 10px 0 8px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Rasa / Produk */
+    .flavor-placeholder {
+      height: 150px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 4px;
+    }
+
+    .flavor-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Harga */
+    .price-card {
+      position: relative;
+      justify-content: space-between;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--primary);
+    }
+
+    .price-amount {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin: 6px 0;
+    }
+
+    .price-amount small {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 8px 0 18px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .feature-list li::before {
+      content: "✓ ";
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* Testimoni */
+    .quote-text {
+      font-style: italic;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .quote-author {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .author-meta strong {
+      display: block;
+      color: var(--text);
+    }
+
+    .author-meta span {
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      background: var(--surface);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      justify-content: space-between;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Modal Pesan */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 460px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-control:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .order-summary {
+      background: var(--surface-muted);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+
+    .modal-feedback {
+      display: none;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      margin-top: 12px;
+    }
+
+    .modal-feedback.show {
+      display: block;
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 768px) {
+      .nav-desktop {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: none;
+      }
+
+      .nav-mobile.open {
+        display: none;
+      }
+
+      .header-cta-desktop {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding: 68px 0 76px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 44px;
+      }
+
+      .hero-placeholder {
+        min-height: 360px;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#beranda" class="brand">
+        <span class="brand-mark">K</span>
+        <span>KRIUKIN <span class="badge-example">Contoh</span></span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navigasi utama">
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#rasa">3 Rasa</a>
+        <a href="#harga">Harga</a>
+        <a href="#testimoni">Testimoni</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Ganti mode gelap atau terang" title="Mode Gelap / Terang">
+          ☾
+        </button>
+        <button class="btn btn-primary header-cta-desktop open-order-btn" type="button" data-paket="Paket Solo (Contoh)">
+          Pesan Contoh
+        </button>
+        <button id="menuToggle" class="icon-btn menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileNav" class="nav-mobile" aria-label="Navigasi mobile">
+      <a href="#keunggulan" class="mobile-link">Keunggulan</a>
+      <a href="#rasa" class="mobile-link">3 Rasa</a>
+      <a href="#harga" class="mobile-link">Harga</a>
+      <a href="#testimoni" class="mobile-link">Testimoni</a>
+      <button class="btn btn-primary open-order-btn" type="button" data-paket="Paket Solo (Contoh)">
+        Pesan Sekarang (Contoh)
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hitung Mundur Promo -->
+  <div class="promo-bar">
+    <div class="container promo-inner">
+      <span class="badge-example">Contoh Promo</span>
+      <span>Batas pre-order jam istirahat hari ini berakhir dalam:</span>
+      <div class="countdown-boxes" aria-live="polite">
+        <div class="cd-unit"><strong id="cdHours">02</strong><span>jam</span></div>
+        <div class="cd-unit"><strong id="cdMinutes">45</strong><span>mnt</span></div>
+        <div class="cd-unit"><strong id="cdSeconds">30</strong><span>dtk</span></div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section id="beranda" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge">Camilan UMKM 3 Rasa • Khusus Siswa SMA (Contoh)</span>
+          <h1>Teman Ngemil Jam Istirahat yang Bikin Fokus Balik Lagi.</h1>
+          <p>
+            KRIUKIN adalah contoh landing page camilan UMKM 3 rasa dengan kemasan praktis masuk tas sekolah, harga ramah uang jajan, dan porsi pas buat dibagi bareng teman sekelas.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary open-order-btn" type="button" data-paket="Paket Trio Rasa (Contoh)">
+              Pesan via Modal (Contoh)
+            </button>
+            <a href="#rasa" class="btn btn-outline">Lihat 3 Varian Rasa</a>
+          </div>
+        </div>
+
+        <div class="placeholder-box hero-placeholder" role="img" aria-label="Kotak placeholder gambar produk utama">
+          <div class="placeholder-icon">IMG</div>
+          <div class="placeholder-title">Kotak Placeholder Foto Produk</div>
+          <div class="placeholder-sub">Area ini disiapkan untuk foto kemasan camilan 3 rasa (tanpa gambar eksternal).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Keunggulan -->
+    <section id="keunggulan" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="badge">3 Keunggulan (Contoh)</span>
+          <h2>Kenapa Cocok Buat Anak SMA?</h2>
+          <p>Poin-poin di bawah ini adalah contoh nilai jual produk UMKM untuk target pelajar.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">1</div>
+            <h3>Kemasan Rapi &amp; Anti Tumpah</h3>
+            <p>Contoh keunggulan: pakai pouch zip-lock yang gampang ditutup lagi saat bel masuk berbunyi, jadi aman disimpan di dalam tas.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">2</div>
+            <h3>3 Rasa Favorit Pelajar</h3>
+            <p>Contoh keunggulan: tersedia pilihan pedas segar, gurih keju, dan manis-asin jagung bakar yang bisa dipilih sesuai selera tongkrongan.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">3</div>
+            <h3>Harga Ramah Uang Jajan</h3>
+            <p>Contoh keunggulan: ukuran personal hingga paket patungan kelas dirancang agar tetap hemat untuk pengeluaran harian siswa.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Pilihan Rasa -->
+    <section id="rasa">
+      <div class="container">
+        <div class="section-head">
+          <span class="badge">Varian Produk (Contoh)</span>
+          <h2>Pilih 3 Rasa Andalan</h2>
+          <p>Setiap kotak di bawah menggunakan placeholder visual sesuai aturan tanpa gambar eksternal.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="placeholder-box flavor-placeholder">
+              <div class="placeholder-title">Placeholder Rasa 1</div>
+              <div class="placeholder-sub">Foto varian Balado Daun Jeruk</div>
+            </div>
+            <span class="flavor-tag">Level Pedas Sedang (Contoh)</span>
+            <h3>Balado Daun Jeruk</h3>
+            <p>Contoh deskripsi: perpaduan pedas gurih dengan aroma daun jeruk segar untuk pecinta rasa nendang.</p>
+          </article>
+
+          <article class="card">
+            <div class="placeholder-box flavor-placeholder">
+              <div class="placeholder-title">Placeholder Rasa 2</div>
+              <div class="placeholder-sub">Foto varian Keju Lumer</div>
+            </div>
+            <span class="flavor-tag">Gurih Creamy (Contoh)</span>
+            <h3>Keju Gurih</h3>
+            <p>Contoh deskripsi: rasa keju gurih yang ringan dan tidak pedas, cocok dimakan sambil belajar kelompok.</p>
+          </article>
+
+          <article class="card">
+            <div class="placeholder-box flavor-placeholder">
+              <div class="placeholder-title">Placeholder Rasa 3</div>
+              <div class="placeholder-sub">Foto varian Jagung Bakar</div>
+            </div>
+            <span class="flavor-tag">Manis Gurih (Contoh)</span>
+            <h3>Jagung Bakar</h3>
+            <p>Contoh deskripsi: rasa klasik manis-asin dengan sentuhan smokey yang disukai semua kalangan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Harga -->
+    <section id="harga" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="badge">Daftar Harga (Contoh)</span>
+          <h2>Paket Hemat Uang Jajan</h2>
+          <p>Harga berikut bersifat contoh simulasi untuk keperluan demonstrasi landing page.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card price-card">
+            <div>
+              <span class="badge-example">Contoh</span>
+              <h3 style="margin-top: 8px;">Paket Solo</h3>
+              <div class="price-amount">Rp10.000 <small>/ 1 pouch</small></div>
+              <ul class="feature-list">
+                <li>1 pouch ukuran 80g (Contoh)</li>
+                <li>Bebas pilih 1 dari 3 rasa</li>
+                <li>Cocok untuk camilan pribadi</li>
+              </ul>
+            </div>
+            <button class="btn btn-outline open-order-btn" type="button" data-paket="Paket Solo (Contoh)">
+              Pilih Paket Solo
+            </button>
+          </article>
+
+          <article class="card price-card featured">
+            <div>
+              <span class="badge-example">Contoh Populer</span>
+              <h3 style="margin-top: 8px;">Paket Trio Rasa</h3>
+              <div class="price-amount">Rp27.000 <small>/ 3 pouch</small></div>
+              <ul class="feature-list">
+                <li>3 pouch ukuran 80g (Contoh)</li>
+                <li>Dapat semua 3 varian rasa</li>
+                <li>Pas buat patungan bertiga</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary open-order-btn" type="button" data-paket="Paket Trio Rasa (Contoh)">
+              Pilih Paket Trio
+            </button>
+          </article>
+
+          <article class="card price-card">
+            <div>
+              <span class="badge-example">Contoh</span>
+              <h3 style="margin-top: 8px;">Paket Satu Kelas</h3>
+              <div class="price-amount">Rp85.000 <small>/ 10 pouch</small></div>
+              <ul class="feature-list">
+                <li>10 pouch ukuran 80g (Contoh)</li>
+                <li>Bisa campur 3 rasa bebas</li>
+                <li>Cocok untuk acara OSIS / kelas</li>
+              </ul>
+            </div>
+            <button class="btn btn-outline open-order-btn" type="button" data-paket="Paket Satu Kelas (Contoh)">
+              Pilih Paket Kelas
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimoni -->
+    <section id="testimoni">
+      <div class="container">
+        <div class="section-head">
+          <span class="badge">Ulasan (Contoh)</span>
+          <h2>Kata Mereka (Teks Contoh)</h2>
+          <p>Semua testimoni di bawah ini adalah contoh ilustrasi, bukan ulasan pelanggan asli.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="badge-example" style="align-self: flex-start;">Contoh Testimoni</span>
+            <p class="quote-text">
+              "Porsinya pas buat dimakan pas istirahat kedua, kemasan zip-lock bikin sisanya aman ditaruh di tas."
+            </p>
+            <div class="quote-author">
+              <div class="author-meta">
+                <strong>Siswa A (Contoh)</strong>
+                <span>Kelas XI • Contoh</span>
+              </div>
+              <span class="badge">Contoh</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="badge-example" style="align-self: flex-start;">Contoh Testimoni</span>
+            <p class="quote-text">
+              "Paket Trio enak buat patungan bareng teman sebangku karena bisa langsung coba semua rasa."
+            </p>
+            <div class="quote-author">
+              <div class="author-meta">
+                <strong>Siswa B (Contoh)</strong>
+                <span>Kelas XII • Contoh</span>
+              </div>
+              <span class="badge">Contoh</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="badge-example" style="align-self: flex-start;">Contoh Testimoni</span>
+            <p class="quote-text">
+              "Rasa keju dan jagung bakarnya aman buat yang kurang suka pedas pas lagi ngerjain tugas kelompok."
+            </p>
+            <div class="quote-author">
+              <div class="author-meta">
+                <strong>Siswa C (Contoh)</strong>
+                <span>Kelas X • Contoh</span>
+              </div>
+              <span class="badge">Contoh</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>KRIUKIN (Contoh Produk UMKM)</strong>
+        <p>Halaman contoh tanpa data pribadi, tanpa gambar luar, dan tanpa tautan eksternal.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#beranda">Beranda</a>
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#rasa">3 Rasa</a>
+        <a href="#harga">Harga</a>
+        <a href="#testimoni">Testimoni</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Pesan -->
+  <div id="orderModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span class="badge-example">Simulasi Form (Contoh)</span>
+          <h3 id="modalTitle" style="margin-top: 6px;">Form Pesan Cepat</h3>
+        </div>
+        <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Tutup modal">✕</button>
+      </div>
+
+      <form id="orderForm">
+        <div class="form-group">
+          <label for="inputNama">Nama Panggilan / Kelas (Contoh)</label>
+          <input id="inputNama" class="form-control" type="text" placeholder="Contoh: Budi - XI IPA" required />
+        </div>
+
+        <div class="form-group">
+          <label for="inputPaket">Pilih Paket</label>
+          <select id="inputPaket" class="form-control">
+            <option value="Paket Solo (Contoh)" data-price="10000">Paket Solo (Contoh) — Rp10.000</option>
+            <option value="Paket Trio Rasa (Contoh)" data-price="27000">Paket Trio Rasa (Contoh) — Rp27.000</option>
+            <option value="Paket Satu Kelas (Contoh)" data-price="85000">Paket Satu Kelas (Contoh) — Rp85.000</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="inputRasa">Pilih Rasa Utama</label>
+          <select id="inputRasa" class="form-control">
+            <option value="Balado Daun Jeruk">Balado Daun Jeruk</option>
+            <option value="Keju Gurih">Keju Gurih</option>
+            <option value="Jagung Bakar">Jagung Bakar</option>
+            <option value="Campur 3 Rasa (Khusus Trio/Kelas)">Campur 3 Rasa (Khusus Trio/Kelas)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="inputJumlah">Jumlah Paket</label>
+          <input id="inputJumlah" class="form-control" type="number" min="1" max="50" value="1" required />
+        </div>
+
+        <div class="order-summary">
+          <span>Estimasi Total (Contoh):</span>
+          <span id="orderTotal">Rp10.000</span>
+        </div>
+
+        <button class="btn btn-primary" type="submit" style="width: 100%;">
+          Konfirmasi Pesanan (Simulasi)
+        </button>
+
+        <div id="modalFeedback" class="modal-feedback" role="status"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Mode Gelap / Terang
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        themeToggle.textContent = theme === "dark" ? "☀" : "☾";
+        try {
+          localStorage.setItem("kriukin_theme", theme);
+        } catch (e) {
+          // Abaikan jika storage diblokir
+        }
+      }
+
+      let savedTheme = "light";
+      try {
+        savedTheme = localStorage.getItem("kriukin_theme") || "light";
+      } catch (e) {
+        savedTheme = "light";
+      }
+      applyTheme(savedTheme);
+
+      themeToggle.addEventListener("click", function () {
+        const current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      // 2. Menu Mobile
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileNav = document.getElementById("mobileNav");
+      const mobileLinks = document.querySelectorAll(".mobile-link");
+
+      menuToggle.addEventListener("click", function () {
+        const isOpen = mobileNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+      });
+
+      mobileLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          mobileNav.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.textContent = "☰";
+        });
+      });
+
+      // 3. Hitung Mundur Promo (Simulasi 2 jam 45 menit 30 detik)
+      let remainingSeconds = 2 * 3600 + 45 * 60 + 30;
+      const cdHours = document.getElementById("cdHours");
+      const cdMinutes = document.getElementById("cdMinutes");
+      const cdSeconds = document.getElementById("cdSeconds");
+
+      function pad(num) {
+        return String(num).padStart(2, "0");
+      }
+
+      function renderCountdown() {
+        const hrs = Math.floor(remainingSeconds / 3600);
+        const mins = Math.floor((remainingSeconds % 3600) / 60);
+        const secs = remainingSeconds % 60;
+        cdHours.textContent = pad(hrs);
+        cdMinutes.textContent = pad(mins);
+        cdSeconds.textContent = pad(secs);
+      }
+
+      renderCountdown();
+      setInterval(function () {
+        if (remainingSeconds > 0) {
+          remainingSeconds -= 1;
+        } else {
+          remainingSeconds = 2 * 3600 + 45 * 60 + 30;
+        }
+        renderCountdown();
+      }, 1000);
+
+      // 4. Modal Pesan & Kalkulasi Harga
+      const orderModal = document.getElementById("orderModal");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const openOrderBtns = document.querySelectorAll(".open-order-btn");
+      const orderForm = document.getElementById("orderForm");
+      const inputNama = document.getElementById("inputNama");
+      const inputPaket = document.getElementById("inputPaket");
+      const inputRasa = document.getElementById("inputRasa");
+      const inputJumlah = document.getElementById("inputJumlah");
+      const orderTotal = document.getElementById("orderTotal");
+      const modalFeedback = document.getElementById("modalFeedback");
+
+      function formatRupiah(angka) {
+        return "Rp" + Number(angka).toLocaleString("id-ID");
+      }
+
+      function updateTotal() {
+        const selectedOption = inputPaket.options[inputPaket.selectedIndex];
+        const price = Number(selectedOption.getAttribute("data-price")) || 0;
+        const qty = Math.max(1, parseInt(inputJumlah.value, 10) || 1);
+        orderTotal.textContent = formatRupiah(price * qty);
+      }
+
+      function openModal(paketName) {
+        if (paketName) {
+          for (let i = 0; i < inputPaket.options.length; i++) {
+            if (inputPaket.options[i].value === paketName) {
+              inputPaket.selectedIndex = i;
+              break;
+            }
+          }
+        }
+        modalFeedback.classList.remove("show");
+        modalFeedback.textContent = "";
+        updateTotal();
+        orderModal.classList.add("open");
+        mobileNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      }
+
+      function closeModal() {
+        orderModal.classList.remove("open");
+      }
+
+      openOrderBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openModal(btn.getAttribute("data-paket"));
+        });
+      });
+
+      closeModalBtn.addEventListener("click", closeModal);
+
+      orderModal.addEventListener("click", function (e) {
+        if (e.target === orderModal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && orderModal.classList.contains("open")) {
+          closeModal();
+        }
+      });
+
+      inputPaket.addEventListener("change", updateTotal);
+      inputJumlah.addEventListener("input", updateTotal);
+
+      orderForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const nama = inputNama.value.trim();
+        const paket = inputPaket.value;
+        const rasa = inputRasa.value;
+        const qty = Math.max(1, parseInt(inputJumlah.value, 10) || 1);
+        const total = orderTotal.textContent;
+
+        if (!nama) {
+          inputNama.focus();
+          return;
+        }
+
+        modalFeedback.textContent =
+          "Simulasi berhasil (Contoh): Pesanan atas nama " +
+          nama +
+          " untuk " +
+          qty +
+          "x " +
+          paket +
+          " (" +
+          rasa +
+          ") dengan estimasi " +
+          total +
+          " telah dicatat secara lokal di halaman ini.";
+        modalFeedback.classList.add("show");
+      });
+    })();
+  </script>
+</body>
+</html>
